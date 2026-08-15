@@ -1,0 +1,21 @@
+{
+  "users": [
+    {"id": 1, "name": "Rahul Sharma", "role": "student", "email": "student@schoolai.com", "parent_id": 2, "class_id": 1},
+    {"id": 2, "name": "Neha Sharma", "role": "parent", "email": "parent@schoolai.com", "child_id": 1},
+    {"id": 3, "name": "Ananya Verma", "role": "teacher", "email": "teacher@schoolai.com", "class_id": 1},
+    {"id": 4, "name": "Mr. Rao", "role": "principal", "email": "principal@schoolai.com"}
+  ],
+  "attendance": [
+    {"student_id": 1, "date": "2026-08-01", "status": "present"},
+    {"student_id": 1, "date": "2026-08-02", "status": "present"},
+    {"student_id": 1, "date": "2026-08-03", "status": "absent"},
+    {"student_id": 1, "date": "2026-08-04", "status": "present"},
+    {"student_id": 1, "date": "2026-08-05", "status": "present"},
+    {"student_id": 1, "date": "2026-08-06", "status": "present"},
+    {"student_id": 1, "date": "2026-08-07", "status": "present"}
+  ],
+  "school_summary": {
+    "overall_attendance": 91.2,
+    "low_attendance_classes": ["Class 8-A", "Class 6-B"]
+  }
+}
