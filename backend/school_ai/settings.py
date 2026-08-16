@@ -52,14 +52,15 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "school_ai.wsgi.application"
 
+
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": os.getenv("DB_NAME", "school_ai"),
-        "USER": os.getenv("DB_USER", "postgres"),
-        "PASSWORD": os.getenv("DB_PASSWORD", "postgres"),
-        "HOST": os.getenv("DB_HOST", "localhost"),
-        "PORT": os.getenv("DB_PORT", "5432"),
+        "NAME": "school_ai",
+        "USER": "postgres",
+        "PASSWORD": "#07072005Raj",
+        "HOST": "localhost",
+        "PORT": "5432",
     }
 }
 
