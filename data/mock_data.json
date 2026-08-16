@@ -1,21 +1,160 @@
 {
   "users": [
-    {"id": 1, "name": "Rahul Sharma", "role": "student", "email": "student@schoolai.com", "parent_id": 2, "class_id": 1},
-    {"id": 2, "name": "Neha Sharma", "role": "parent", "email": "parent@schoolai.com", "child_id": 1},
-    {"id": 3, "name": "Ananya Verma", "role": "teacher", "email": "teacher@schoolai.com", "class_id": 1},
-    {"id": 4, "name": "Mr. Rao", "role": "principal", "email": "principal@schoolai.com"}
+    {"id": 1, "name": "Rahul Sharma",  "role": "student",   "email": "rahul@schoolai.com",    "parent_id": 2, "class_id": 1, "teacher_id": 3},
+    {"id": 2, "name": "Neha Sharma",   "role": "parent",    "email": "parent@schoolai.com",    "child_id": 1},
+    {"id": 3, "name": "Ananya Verma",  "role": "teacher",   "email": "teacher@schoolai.com",   "class_id": 1},
+    {"id": 4, "name": "Mr. Rao",       "role": "principal", "email": "principal@schoolai.com"},
+    {"id": 5, "name": "Priya Singh",   "role": "student",   "email": "priya@schoolai.com",     "parent_id": 7, "class_id": 1, "teacher_id": 3},
+    {"id": 6, "name": "Arjun Patel",   "role": "student",   "email": "arjun@schoolai.com",     "parent_id": 8, "class_id": 2, "teacher_id": 9},
+    {"id": 7, "name": "Sunita Singh",  "role": "parent",    "email": "sunita@schoolai.com",    "child_id": 5},
+    {"id": 8, "name": "Ramesh Patel",  "role": "parent",    "email": "ramesh@schoolai.com",    "child_id": 6},
+    {"id": 9, "name": "Vijay Kumar",   "role": "teacher",   "email": "vijay@schoolai.com",     "class_id": 2}
   ],
   "attendance": [
+    {"student_id": 1, "date": "2026-07-21", "status": "present"},
+    {"student_id": 1, "date": "2026-07-22", "status": "present"},
+    {"student_id": 1, "date": "2026-07-23", "status": "absent"},
+    {"student_id": 1, "date": "2026-07-24", "status": "present"},
+    {"student_id": 1, "date": "2026-07-25", "status": "present"},
+    {"student_id": 1, "date": "2026-07-28", "status": "absent"},
+    {"student_id": 1, "date": "2026-07-29", "status": "present"},
+    {"student_id": 1, "date": "2026-07-30", "status": "present"},
+    {"student_id": 1, "date": "2026-07-31", "status": "present"},
     {"student_id": 1, "date": "2026-08-01", "status": "present"},
-    {"student_id": 1, "date": "2026-08-02", "status": "present"},
-    {"student_id": 1, "date": "2026-08-03", "status": "absent"},
     {"student_id": 1, "date": "2026-08-04", "status": "present"},
-    {"student_id": 1, "date": "2026-08-05", "status": "present"},
+    {"student_id": 1, "date": "2026-08-05", "status": "absent"},
     {"student_id": 1, "date": "2026-08-06", "status": "present"},
-    {"student_id": 1, "date": "2026-08-07", "status": "present"}
+    {"student_id": 1, "date": "2026-08-07", "status": "present"},
+    {"student_id": 1, "date": "2026-08-08", "status": "present"},
+    {"student_id": 1, "date": "2026-08-11", "status": "present"},
+    {"student_id": 1, "date": "2026-08-12", "status": "absent"},
+    {"student_id": 1, "date": "2026-08-13", "status": "present"},
+    {"student_id": 1, "date": "2026-08-14", "status": "present"},
+    {"student_id": 1, "date": "2026-08-15", "status": "present"},
+
+    {"student_id": 5, "date": "2026-07-21", "status": "present"},
+    {"student_id": 5, "date": "2026-07-22", "status": "present"},
+    {"student_id": 5, "date": "2026-07-23", "status": "present"},
+    {"student_id": 5, "date": "2026-07-24", "status": "present"},
+    {"student_id": 5, "date": "2026-07-25", "status": "present"},
+    {"student_id": 5, "date": "2026-07-28", "status": "present"},
+    {"student_id": 5, "date": "2026-07-29", "status": "present"},
+    {"student_id": 5, "date": "2026-07-30", "status": "present"},
+    {"student_id": 5, "date": "2026-07-31", "status": "absent"},
+    {"student_id": 5, "date": "2026-08-01", "status": "present"},
+    {"student_id": 5, "date": "2026-08-04", "status": "present"},
+    {"student_id": 5, "date": "2026-08-05", "status": "present"},
+    {"student_id": 5, "date": "2026-08-06", "status": "present"},
+    {"student_id": 5, "date": "2026-08-07", "status": "present"},
+    {"student_id": 5, "date": "2026-08-08", "status": "present"},
+    {"student_id": 5, "date": "2026-08-11", "status": "present"},
+    {"student_id": 5, "date": "2026-08-12", "status": "present"},
+    {"student_id": 5, "date": "2026-08-13", "status": "present"},
+    {"student_id": 5, "date": "2026-08-14", "status": "present"},
+    {"student_id": 5, "date": "2026-08-15", "status": "present"},
+
+    {"student_id": 6, "date": "2026-07-21", "status": "absent"},
+    {"student_id": 6, "date": "2026-07-22", "status": "present"},
+    {"student_id": 6, "date": "2026-07-23", "status": "absent"},
+    {"student_id": 6, "date": "2026-07-24", "status": "present"},
+    {"student_id": 6, "date": "2026-07-25", "status": "absent"},
+    {"student_id": 6, "date": "2026-07-28", "status": "absent"},
+    {"student_id": 6, "date": "2026-07-29", "status": "present"},
+    {"student_id": 6, "date": "2026-07-30", "status": "absent"},
+    {"student_id": 6, "date": "2026-07-31", "status": "present"},
+    {"student_id": 6, "date": "2026-08-01", "status": "absent"},
+    {"student_id": 6, "date": "2026-08-04", "status": "present"},
+    {"student_id": 6, "date": "2026-08-05", "status": "absent"},
+    {"student_id": 6, "date": "2026-08-06", "status": "present"},
+    {"student_id": 6, "date": "2026-08-07", "status": "absent"},
+    {"student_id": 6, "date": "2026-08-08", "status": "present"},
+    {"student_id": 6, "date": "2026-08-11", "status": "absent"},
+    {"student_id": 6, "date": "2026-08-12", "status": "present"},
+    {"student_id": 6, "date": "2026-08-13", "status": "absent"},
+    {"student_id": 6, "date": "2026-08-14", "status": "present"},
+    {"student_id": 6, "date": "2026-08-15", "status": "absent"}
   ],
   "school_summary": {
-    "overall_attendance": 91.2,
-    "low_attendance_classes": ["Class 8-A", "Class 6-B"]
-  }
+    "overall_attendance": 84.7,
+    "low_attendance_classes": ["Class 2-B", "Class 5-A", "Class 6-C"],
+    "total_students": 420,
+    "present_today": 356,
+    "class_stats": [
+      {"class": "Class 1-A", "attendance": 91.2, "students": 48},
+      {"class": "Class 2-B", "attendance": 72.4, "students": 45},
+      {"class": "Class 3-A", "attendance": 88.7, "students": 47},
+      {"class": "Class 4-B", "attendance": 94.1, "students": 46},
+      {"class": "Class 5-A", "attendance": 68.3, "students": 44},
+      {"class": "Class 6-C", "attendance": 70.9, "students": 43},
+      {"class": "Class 7-A", "attendance": 87.5, "students": 49},
+      {"class": "Class 8-B", "attendance": 93.2, "students": 48},
+      {"class": "Class 9-A", "attendance": 82.6, "students": 50},
+      {"class": "Class 10-B", "attendance": 89.4, "students": 50}
+    ]
+  },
+  "class_roster": {
+    "1": [1, 5],
+    "2": [6]
+  },
+  "timetable": {
+    "1": [
+      {"period": 1, "subject": "Mathematics",   "teacher": "Ananya Verma", "time": "8:00 – 8:45 AM"},
+      {"period": 2, "subject": "English",        "teacher": "Ananya Verma", "time": "8:45 – 9:30 AM"},
+      {"period": 3, "subject": "Science",        "teacher": "Ananya Verma", "time": "9:30 – 10:15 AM"},
+      {"period": 4, "subject": "Break",          "teacher": "—",            "time": "10:15 – 10:30 AM"},
+      {"period": 5, "subject": "Social Studies", "teacher": "Ananya Verma", "time": "10:30 – 11:15 AM"},
+      {"period": 6, "subject": "Hindi",          "teacher": "Ananya Verma", "time": "11:15 – 12:00 PM"},
+      {"period": 7, "subject": "Computer",       "teacher": "Ananya Verma", "time": "12:00 – 12:45 PM"}
+    ],
+    "2": [
+      {"period": 1, "subject": "Science",        "teacher": "Vijay Kumar",  "time": "8:00 – 8:45 AM"},
+      {"period": 2, "subject": "Mathematics",   "teacher": "Vijay Kumar",  "time": "8:45 – 9:30 AM"},
+      {"period": 3, "subject": "English",        "teacher": "Vijay Kumar",  "time": "9:30 – 10:15 AM"},
+      {"period": 4, "subject": "Break",          "teacher": "—",            "time": "10:15 – 10:30 AM"},
+      {"period": 5, "subject": "Hindi",          "teacher": "Vijay Kumar",  "time": "10:30 – 11:15 AM"},
+      {"period": 6, "subject": "Computer",       "teacher": "Vijay Kumar",  "time": "11:15 – 12:00 PM"},
+      {"period": 7, "subject": "Physical Ed.",   "teacher": "Vijay Kumar",  "time": "12:00 – 12:45 PM"}
+    ]
+  },
+  "notices": [
+    {
+      "id": 1,
+      "title": "Annual Sports Day 🏆",
+      "content": "Annual Sports Day will be held on August 25th, 2026. All students must participate. Wear sports uniform.",
+      "date": "2026-08-15",
+      "priority": "high"
+    },
+    {
+      "id": 2,
+      "title": "Parent-Teacher Meeting 📋",
+      "content": "PTM is scheduled for August 20th from 10:00 AM to 1:00 PM. All parents are requested to attend.",
+      "date": "2026-08-14",
+      "priority": "high"
+    },
+    {
+      "id": 3,
+      "title": "Fee Payment Reminder 💳",
+      "content": "Last date to pay Q2 fees is August 31st, 2026. A late fee of ₹500 will be charged after the due date.",
+      "date": "2026-08-12",
+      "priority": "medium"
+    },
+    {
+      "id": 4,
+      "title": "Library Books Return 📚",
+      "content": "All library books issued in Q1 must be returned by August 22nd. Overdue fine: ₹5 per day.",
+      "date": "2026-08-10",
+      "priority": "low"
+    }
+  ],
+  "fees": {
+    "1": {"status": "paid",   "amount": 15000, "quarter": "Q2 2026", "paid_on": "2026-08-01",  "due_date": "2026-08-31"},
+    "5": {"status": "unpaid", "amount": 15000, "quarter": "Q2 2026", "paid_on": null,           "due_date": "2026-08-31"},
+    "6": {"status": "paid",   "amount": 12000, "quarter": "Q2 2026", "paid_on": "2026-07-28",  "due_date": "2026-08-31"}
+  },
+  "exams": [
+    {"id": 1, "name": "Unit Test 3",     "date": "2026-08-28", "subjects": ["Mathematics", "Science"],       "class_id": 1},
+    {"id": 2, "name": "Unit Test 3",     "date": "2026-08-29", "subjects": ["Science", "English"],           "class_id": 2},
+    {"id": 3, "name": "Half Yearly",     "date": "2026-09-15", "subjects": ["All subjects"],                 "class_id": 1},
+    {"id": 4, "name": "Half Yearly",     "date": "2026-09-16", "subjects": ["All subjects"],                 "class_id": 2}
+  ]
 }
