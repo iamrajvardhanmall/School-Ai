@@ -20,6 +20,10 @@ const ROLES = [
       { name: 'Rohan Gupta', id: '104010', detail: 'Class 4 • Teacher: Vijay', pw: 'student123' },
       { name: 'Aanya Desai', id: '105012', detail: 'Class 5 • Teacher: Ananya', pw: 'student123' },
       { name: 'Kabir Mehta', id: '106014', detail: 'Class 6 • Teacher: Vijay', pw: 'student123' },
+      { name: 'Ishaan Reddy', id: '107016', detail: 'Class 7 • Teacher: Ananya', pw: 'student123' },
+      { name: 'Tanvi Joshi', id: '108018', detail: 'Class 8 • Teacher: Vijay', pw: 'student123' },
+      { name: 'Aditya Verma', id: '109020', detail: 'Class 9 • Teacher: Ananya', pw: 'student123' },
+      { name: 'Diya Malhotra', id: '110022', detail: 'Class 10 • Teacher: Vijay', pw: 'student123' },
     ],
   },
   {
@@ -41,6 +45,10 @@ const ROLES = [
       { name: 'Pooja Gupta', id: '104010P', detail: "Rohan's Parent (Class 4)", pw: 'parent123' },
       { name: 'Sanjay Desai', id: '105012P', detail: "Aanya's Parent (Class 5)", pw: 'parent123' },
       { name: 'Meera Mehta', id: '106014P', detail: "Kabir's Parent (Class 6)", pw: 'parent123' },
+      { name: 'Kavita Reddy', id: '107016P', detail: "Ishaan's Parent (Class 7)", pw: 'parent123' },
+      { name: 'Manoj Joshi', id: '108018P', detail: "Tanvi's Parent (Class 8)", pw: 'parent123' },
+      { name: 'Ritu Verma', id: '109020P', detail: "Aditya's Parent (Class 9)", pw: 'parent123' },
+      { name: 'Vikram Malhotra', id: '110022P', detail: "Diya's Parent (Class 10)", pw: 'parent123' },
     ],
   },
   {
@@ -56,8 +64,8 @@ const ROLES = [
     borderColor: 'border-amber-500/30',
     activeGlow: 'shadow-amber-500/20',
     demoUsers: [
-      { name: 'Ananya Verma', id: '50001', detail: 'Teaches Class 1, 3, 5 (1 student each)', pw: 'teacher123' },
-      { name: 'Vijay Kumar', id: '50002', detail: 'Teaches Class 2, 4, 6 (1 student each)', pw: 'teacher123' },
+      { name: 'Ananya Verma', id: '50001', detail: 'Teaches Math in Classes 1, 3, 5, 7, 9', pw: 'teacher123' },
+      { name: 'Vijay Kumar', id: '50002', detail: 'Teaches Science in Classes 2, 4, 6, 8, 10', pw: 'teacher123' },
     ],
   },
   {
@@ -337,39 +345,6 @@ export default function LoginPage({ onLoginSuccess }) {
               )}
             </button>
           </form>
-
-          {/* Quick-Fill Demo Accounts */}
-          <div className="pt-4 border-t border-white/10 space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                Quick Demo Logins (Auto-fills ID & Password)
-              </span>
-              <span className="text-[11px] text-sky-400/80">1-Click Sign In</span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {currentRoleConfig.demoUsers.map((demo) => (
-                <button
-                  key={demo.id}
-                  type="button"
-                  onClick={() => handleQuickDemoClick(demo)}
-                  className="text-left p-3 rounded-2xl bg-white/[0.04] border border-white/5 hover:bg-white/[0.08] hover:border-white/15 transition-all group flex items-center justify-between"
-                >
-                  <div>
-                    <p className="text-xs font-semibold text-white group-hover:text-sky-300 transition-colors">
-                      {demo.name}
-                    </p>
-                    <p className="text-[10px] text-slate-400 font-mono mt-0.5">
-                      {demo.detail}
-                    </p>
-                  </div>
-                  <span className="text-xs text-slate-500 group-hover:text-white transition-colors">
-                    ↳
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
         </div>
 
         {/* ID Rules Summary Helper */}

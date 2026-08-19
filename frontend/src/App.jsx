@@ -225,13 +225,29 @@ export default function App() {
   const [showLangMenu, setShowLangMenu] = useState(false);
   const [toast, setToast]               = useState(null);
 
-  const chatEndRef  = useRef(null);
-  const inputRef    = useRef(null);
-  const langMenuRef = useRef(null);
+  const chatEndRef           = useRef(null);
+  const messagesContainerRef = useRef(null);
+  const inputRef             = useRef(null);
+  const langMenuRef          = useRef(null);
+  const isInitialMount       = useRef(true);
 
-  // Scroll to bottom when messages change
+  // Ensure window stays at top on mount/refresh
   useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, []);
+
+  // Scroll ONLY the chat messages container to bottom when new messages arrive (never scrolls the outer window!)
+  useEffect(() => {
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      return;
+    }
+    if (messagesContainerRef.current) {
+      messagesContainerRef.current.scrollTo({
+        top: messagesContainerRef.current.scrollHeight,
+        behavior: 'smooth',
+      });
+    }
   }, [messages, isLoading, interimSpeech]);
 
   // Close language menu on outside click
@@ -763,14 +779,30 @@ export default function App() {
             <div ref={chatEndRef} />
           </div>
 
-          {/* Real-time Voice Listening Banner */}
+          {/* Real-time Voice Listening Banner with Animated Waveform */}
           {isListening && (
-            <div className="px-5 py-3 bg-rose-500/15 border-t border-rose-500/30 flex items-center gap-3 animate-slide-up">
-              <span className="w-3 h-3 rounded-full bg-rose-500 animate-ping" />
-              <span className="text-xs font-bold text-rose-300 uppercase tracking-wider">Listening…</span>
-              <span className="text-xs text-white font-medium italic truncate flex-1">
-                {interimSpeech ? `"${interimSpeech}"` : 'Speak into your microphone…'}
-              </span>
+            <div className="px-5 py-3 bg-gradient-to-r from-rose-950/60 via-purple-950/40 to-slate-950/60 border-t border-rose-500/30 flex items-center justify-between gap-3 animate-slide-up backdrop-blur-md">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span className="relative flex h-3 w-3">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-3 w-3 bg-rose-500"></span>
+                </span>
+                <span className="text-xs font-bold text-rose-300 uppercase tracking-widest flex items-center gap-1">
+                  <span>LIVE MIC</span>
+                </span>
+                <span className="text-xs text-slate-200 font-medium italic truncate">
+                  {interimSpeech ? `"${interimSpeech}"` : 'Listening... Speak naturally (e.g. "What is today\'s timetable?")'}
+                </span>
+              </div>
+
+              {/* Dynamic Audio Visualizer Bars */}
+              <div className="flex items-center gap-1 h-5 flex-shrink-0">
+                <span className="w-1 h-3 bg-rose-400 rounded-full animate-sound-bar-1"></span>
+                <span className="w-1 h-5 bg-rose-400 rounded-full animate-sound-bar-2"></span>
+                <span className="w-1 h-4 bg-rose-400 rounded-full animate-sound-bar-3"></span>
+                <span className="w-1 h-6 bg-rose-400 rounded-full animate-sound-bar-4"></span>
+                <span className="w-1 h-3 bg-rose-400 rounded-full animate-sound-bar-5"></span>
+              </div>
             </div>
           )}
 

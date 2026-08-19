@@ -189,8 +189,8 @@ def _extract_status(message):
 def _format_timetable(schedule):
     lines = []
     for period in schedule:
-        if period["subject"] == "Break":
-            lines.append(f"  ☕ {period['time']} — {period['subject']}")
+        if period.get("period") in ["Lunch", "Break"] or "Break" in period.get("subject", "") or "Lunch" in period.get("subject", ""):
+            lines.append(f"  🍱 {period['time']} — {period['subject']}")
         else:
             lines.append(f"  {period['period']}. {period['time']} — {period['subject']}")
     return "\n".join(lines)
@@ -401,7 +401,7 @@ def process_request(payload):
                     return {"reply": apply_persona(role, language, reply), "action": "denied", "language": language, "session_id": session_id, "persona": role}
 
                 # Cross-child privacy check
-                all_student_names = ["rahul", "priya", "arjun", "rohan", "aanya", "kabir"]
+                all_student_names = ["rahul", "priya", "arjun", "rohan", "aanya", "kabir", "ishaan", "tanvi", "aditya", "diya"]
                 for other_name in all_student_names:
                     if other_name in message.lower() and other_name not in child["name"].lower():
                         reply = f"Access Denied: You are only authorized to view records for your child ({child['name']})."
@@ -441,7 +441,7 @@ def process_request(payload):
                 reply = translate("denied", language)
             else:
                 # Cross-student privacy check
-                all_student_names = ["rahul", "priya", "arjun", "rohan", "aanya", "kabir"]
+                all_student_names = ["rahul", "priya", "arjun", "rohan", "aanya", "kabir", "ishaan", "tanvi", "aditya", "diya"]
                 for other_name in all_student_names:
                     if other_name in message.lower() and other_name not in user["name"].lower():
                         reply = "Access Denied: You are only authorized to view your own attendance."

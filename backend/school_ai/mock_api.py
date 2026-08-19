@@ -1,5 +1,5 @@
 import json
-# reload trigger 2
+# reload trigger postgres live sync enabled
 from copy import deepcopy
 from datetime import date
 from pathlib import Path
@@ -156,6 +156,29 @@ def get_school_summary():
     return deepcopy(_load_store()["school_summary"])
 
 
+def _sync_attendance_to_postgres(student, status, teacher, today_str):
+    try:
+        import os, django
+        if not os.environ.get("DJANGO_SETTINGS_MODULE"):
+            os.environ.setdefault("DJANGO_SETTINGS_MODULE", "school_ai.settings")
+            django.setup()
+        from school_ai.api.models import Attendance
+        Attendance.objects.update_or_create(
+            student_id=student["id"],
+            date=today_str,
+            defaults={
+                "student_login_id": student.get("login_id", ""),
+                "student_name": student.get("name", ""),
+                "class_id": student.get("class_id"),
+                "status": status,
+                "marked_by": teacher["id"] if teacher else None,
+                "marked_by_name": teacher["name"] if teacher else None,
+            }
+        )
+    except Exception as e:
+        print(f"[PostgreSQL] Sync notice: {e}")
+
+
 def mark_attendance(student_id, status, marked_by):
     teacher = get_user(marked_by)
     if not teacher or teacher["role"] != "teacher":
@@ -177,12 +200,19 @@ def mark_attendance(student_id, status, marked_by):
 
     today = date.today().isoformat()
     records = _load_store()["attendance"]
+    updated = False
     for row in records:
         if row["student_id"] == student_id and row["date"] == today:
             row["status"] = status
-            return {"success": True, "student_name": student["name"], "status": status, "date": today}
+            updated = True
+            break
 
-    records.append({"student_id": student_id, "date": today, "status": status})
+    if not updated:
+        records.append({"student_id": student_id, "date": today, "status": status})
+
+    # Live sync to PostgreSQL database
+    _sync_attendance_to_postgres(student, status, teacher, today)
+
     return {"success": True, "student_name": student["name"], "status": status, "date": today}
 
 

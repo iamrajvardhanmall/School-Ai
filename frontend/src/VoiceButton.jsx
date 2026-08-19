@@ -59,6 +59,11 @@ export default function VoiceButton({
     setErrorMessage('');
     currentTranscriptRef.current = '';
 
+    // If AI is currently speaking, stop it immediately so user can talk
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+
     const SpeechRecClass = getSpeechRecognition();
 
     if (!SpeechRecClass) {
