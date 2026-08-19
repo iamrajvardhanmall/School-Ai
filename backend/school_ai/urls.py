@@ -11,6 +11,7 @@ from school_ai.api.views import (
     fees_view,
     health_view,
     languages_view,
+    login_view,
     mark_attendance_view,
     notices_view,
     timetable_view,
@@ -20,6 +21,7 @@ from school_ai.api.views import (
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/health/", health_view, name="health"),
+    path("api/login/", login_view, name="login"),
     path("api/languages/", languages_view, name="languages"),
     path("api/chat/", chat_view, name="chat"),
     path("api/attendance/", attendance_view, name="attendance"),

@@ -1,15 +1,29 @@
 {
   "users": [
-    {"id": 1, "name": "Rahul Sharma",  "role": "student",   "email": "rahul@schoolai.com",    "parent_id": 2, "class_id": 1, "teacher_id": 3},
-    {"id": 2, "name": "Neha Sharma",   "role": "parent",    "email": "parent@schoolai.com",    "child_id": 1},
-    {"id": 3, "name": "Ananya Verma",  "role": "teacher",   "email": "teacher@schoolai.com",   "class_id": 1},
-    {"id": 4, "name": "Mr. Rao",       "role": "principal", "email": "principal@schoolai.com"},
-    {"id": 5, "name": "Priya Singh",   "role": "student",   "email": "priya@schoolai.com",     "parent_id": 7, "class_id": 1, "teacher_id": 3},
-    {"id": 6, "name": "Arjun Patel",   "role": "student",   "email": "arjun@schoolai.com",     "parent_id": 8, "class_id": 2, "teacher_id": 9},
-    {"id": 7, "name": "Sunita Singh",  "role": "parent",    "email": "sunita@schoolai.com",    "child_id": 5},
-    {"id": 8, "name": "Ramesh Patel",  "role": "parent",    "email": "ramesh@schoolai.com",    "child_id": 6},
-    {"id": 9, "name": "Vijay Kumar",   "role": "teacher",   "email": "vijay@schoolai.com",     "class_id": 2}
+    {"id": 1,  "login_id": "101001",  "name": "Rahul Sharma",  "role": "student",   "email": "rahul@schoolai.com",    "password": "student123", "parent_id": 2,  "class_id": 1, "teacher_id": 3},
+    {"id": 2,  "login_id": "101001P", "name": "Neha Sharma",   "role": "parent",    "email": "parent.neha@schoolai.com","password": "parent123", "child_id": 1},
+    {"id": 3,  "login_id": "50001",   "name": "Ananya Verma",  "role": "teacher",   "email": "teacher.ananya@schoolai.com", "password": "teacher123", "class_id": 1, "classes": [1, 3, 5]},
+    {"id": 4,  "login_id": "1001",    "name": "Mr. Rao",       "role": "principal", "email": "principal@schoolai.com","password": "admin123",   "class_id": null},
+    {"id": 5,  "login_id": "103005",  "name": "Priya Singh",   "role": "student",   "email": "priya@schoolai.com",    "password": "student123", "parent_id": 7,  "class_id": 3, "teacher_id": 3},
+    {"id": 6,  "login_id": "102006",  "name": "Arjun Patel",   "role": "student",   "email": "arjun@schoolai.com",    "password": "student123", "parent_id": 8,  "class_id": 2, "teacher_id": 9},
+    {"id": 7,  "login_id": "103005P", "name": "Sunita Singh",  "role": "parent",    "email": "parent.sunita@schoolai.com","password": "parent123", "child_id": 5},
+    {"id": 8,  "login_id": "102006P", "name": "Ramesh Patel",  "role": "parent",    "email": "parent.ramesh@schoolai.com","password": "parent123", "child_id": 6},
+    {"id": 9,  "login_id": "50002",   "name": "Vijay Kumar",   "role": "teacher",   "email": "teacher.vijay@schoolai.com",  "password": "teacher123", "class_id": 2, "classes": [2, 4, 6]},
+    {"id": 10, "login_id": "104010",  "name": "Rohan Gupta",   "role": "student",   "email": "rohan@schoolai.com",    "password": "student123", "parent_id": 11, "class_id": 4, "teacher_id": 9},
+    {"id": 11, "login_id": "104010P", "name": "Pooja Gupta",   "role": "parent",    "email": "parent.pooja@schoolai.com","password": "parent123", "child_id": 10},
+    {"id": 12, "login_id": "105012",  "name": "Aanya Desai",   "role": "student",   "email": "aanya@schoolai.com",    "password": "student123", "parent_id": 13, "class_id": 5, "teacher_id": 3},
+    {"id": 13, "login_id": "105012P", "name": "Sanjay Desai",  "role": "parent",    "email": "parent.sanjay@schoolai.com","password": "parent123", "child_id": 12},
+    {"id": 14, "login_id": "106014",  "name": "Kabir Mehta",   "role": "student",   "email": "kabir@schoolai.com",    "password": "student123", "parent_id": 15, "class_id": 6, "teacher_id": 9},
+    {"id": 15, "login_id": "106014P", "name": "Meera Mehta",   "role": "parent",    "email": "parent.meera@schoolai.com", "password": "parent123", "child_id": 14}
   ],
+  "class_roster": {
+    "1": [1],
+    "2": [6],
+    "3": [5],
+    "4": [10],
+    "5": [12],
+    "6": [14]
+  },
   "attendance": [
     {"student_id": 1, "date": "2026-07-21", "status": "present"},
     {"student_id": 1, "date": "2026-07-22", "status": "present"},
@@ -72,48 +86,135 @@
     {"student_id": 6, "date": "2026-08-12", "status": "present"},
     {"student_id": 6, "date": "2026-08-13", "status": "absent"},
     {"student_id": 6, "date": "2026-08-14", "status": "present"},
-    {"student_id": 6, "date": "2026-08-15", "status": "absent"}
+    {"student_id": 6, "date": "2026-08-15", "status": "absent"},
+
+    {"student_id": 10, "date": "2026-07-21", "status": "present"},
+    {"student_id": 10, "date": "2026-07-22", "status": "present"},
+    {"student_id": 10, "date": "2026-07-23", "status": "present"},
+    {"student_id": 10, "date": "2026-07-24", "status": "present"},
+    {"student_id": 10, "date": "2026-07-25", "status": "present"},
+    {"student_id": 10, "date": "2026-07-28", "status": "present"},
+    {"student_id": 10, "date": "2026-07-29", "status": "present"},
+    {"student_id": 10, "date": "2026-07-30", "status": "present"},
+    {"student_id": 10, "date": "2026-07-31", "status": "present"},
+    {"student_id": 10, "date": "2026-08-01", "status": "present"},
+    {"student_id": 10, "date": "2026-08-04", "status": "present"},
+    {"student_id": 10, "date": "2026-08-05", "status": "present"},
+    {"student_id": 10, "date": "2026-08-06", "status": "present"},
+    {"student_id": 10, "date": "2026-08-07", "status": "absent"},
+    {"student_id": 10, "date": "2026-08-08", "status": "present"},
+    {"student_id": 10, "date": "2026-08-11", "status": "present"},
+    {"student_id": 10, "date": "2026-08-12", "status": "present"},
+    {"student_id": 10, "date": "2026-08-13", "status": "present"},
+    {"student_id": 10, "date": "2026-08-14", "status": "present"},
+    {"student_id": 10, "date": "2026-08-15", "status": "present"},
+
+    {"student_id": 12, "date": "2026-07-21", "status": "present"},
+    {"student_id": 12, "date": "2026-07-22", "status": "present"},
+    {"student_id": 12, "date": "2026-07-23", "status": "present"},
+    {"student_id": 12, "date": "2026-07-24", "status": "absent"},
+    {"student_id": 12, "date": "2026-07-25", "status": "present"},
+    {"student_id": 12, "date": "2026-07-28", "status": "present"},
+    {"student_id": 12, "date": "2026-07-29", "status": "present"},
+    {"student_id": 12, "date": "2026-07-30", "status": "present"},
+    {"student_id": 12, "date": "2026-07-31", "status": "present"},
+    {"student_id": 12, "date": "2026-08-01", "status": "absent"},
+    {"student_id": 12, "date": "2026-08-04", "status": "present"},
+    {"student_id": 12, "date": "2026-08-05", "status": "present"},
+    {"student_id": 12, "date": "2026-08-06", "status": "present"},
+    {"student_id": 12, "date": "2026-08-07", "status": "present"},
+    {"student_id": 12, "date": "2026-08-08", "status": "present"},
+    {"student_id": 12, "date": "2026-08-11", "status": "absent"},
+    {"student_id": 12, "date": "2026-08-12", "status": "present"},
+    {"student_id": 12, "date": "2026-08-13", "status": "present"},
+    {"student_id": 12, "date": "2026-08-14", "status": "present"},
+    {"student_id": 12, "date": "2026-08-15", "status": "present"},
+
+    {"student_id": 14, "date": "2026-07-21", "status": "present"},
+    {"student_id": 14, "date": "2026-07-22", "status": "absent"},
+    {"student_id": 14, "date": "2026-07-23", "status": "present"},
+    {"student_id": 14, "date": "2026-07-24", "status": "present"},
+    {"student_id": 14, "date": "2026-07-25", "status": "present"},
+    {"student_id": 14, "date": "2026-07-28", "status": "present"},
+    {"student_id": 14, "date": "2026-07-29", "status": "absent"},
+    {"student_id": 14, "date": "2026-07-30", "status": "present"},
+    {"student_id": 14, "date": "2026-07-31", "status": "present"},
+    {"student_id": 14, "date": "2026-08-01", "status": "present"},
+    {"student_id": 14, "date": "2026-08-04", "status": "present"},
+    {"student_id": 14, "date": "2026-08-05", "status": "present"},
+    {"student_id": 14, "date": "2026-08-06", "status": "absent"},
+    {"student_id": 14, "date": "2026-08-07", "status": "present"},
+    {"student_id": 14, "date": "2026-08-08", "status": "present"},
+    {"student_id": 14, "date": "2026-08-11", "status": "present"},
+    {"student_id": 14, "date": "2026-08-12", "status": "present"},
+    {"student_id": 14, "date": "2026-08-13", "status": "absent"},
+    {"student_id": 14, "date": "2026-08-14", "status": "present"},
+    {"student_id": 14, "date": "2026-08-15", "status": "present"}
   ],
   "school_summary": {
-    "overall_attendance": 84.7,
-    "low_attendance_classes": ["Class 2-B", "Class 5-A", "Class 6-C"],
-    "total_students": 420,
-    "present_today": 356,
+    "overall_attendance": 88.3,
+    "low_attendance_classes": ["Class 2"],
+    "total_students": 6,
+    "present_today": 5,
     "class_stats": [
-      {"class": "Class 1-A", "attendance": 91.2, "students": 48},
-      {"class": "Class 2-B", "attendance": 72.4, "students": 45},
-      {"class": "Class 3-A", "attendance": 88.7, "students": 47},
-      {"class": "Class 4-B", "attendance": 94.1, "students": 46},
-      {"class": "Class 5-A", "attendance": 68.3, "students": 44},
-      {"class": "Class 6-C", "attendance": 70.9, "students": 43},
-      {"class": "Class 7-A", "attendance": 87.5, "students": 49},
-      {"class": "Class 8-B", "attendance": 93.2, "students": 48},
-      {"class": "Class 9-A", "attendance": 82.6, "students": 50},
-      {"class": "Class 10-B", "attendance": 89.4, "students": 50}
+      {"class": "Class 1", "attendance": 85.0, "students": 1},
+      {"class": "Class 2", "attendance": 45.0, "students": 1},
+      {"class": "Class 3", "attendance": 95.0, "students": 1},
+      {"class": "Class 4", "attendance": 95.0, "students": 1},
+      {"class": "Class 5", "attendance": 85.0, "students": 1},
+      {"class": "Class 6", "attendance": 80.0, "students": 1}
     ]
-  },
-  "class_roster": {
-    "1": [1, 5],
-    "2": [6]
   },
   "timetable": {
     "1": [
       {"period": 1, "subject": "Mathematics",   "teacher": "Ananya Verma", "time": "8:00 – 8:45 AM"},
-      {"period": 2, "subject": "English",        "teacher": "Ananya Verma", "time": "8:45 – 9:30 AM"},
-      {"period": 3, "subject": "Science",        "teacher": "Ananya Verma", "time": "9:30 – 10:15 AM"},
+      {"period": 2, "subject": "English",        "teacher": "Suman Das", "time": "8:45 – 9:30 AM"},
+      {"period": 3, "subject": "Science",        "teacher": "Ravi Sharma", "time": "9:30 – 10:15 AM"},
       {"period": 4, "subject": "Break",          "teacher": "—",            "time": "10:15 – 10:30 AM"},
-      {"period": 5, "subject": "Social Studies", "teacher": "Ananya Verma", "time": "10:30 – 11:15 AM"},
-      {"period": 6, "subject": "Hindi",          "teacher": "Ananya Verma", "time": "11:15 – 12:00 PM"},
-      {"period": 7, "subject": "Computer",       "teacher": "Ananya Verma", "time": "12:00 – 12:45 PM"}
+      {"period": 5, "subject": "Social Studies", "teacher": "Kiran Rao", "time": "10:30 – 11:15 AM"},
+      {"period": 6, "subject": "Hindi",          "teacher": "Amit Singh", "time": "11:15 – 12:00 PM"},
+      {"period": 7, "subject": "Computer",       "teacher": "Pooja Jain", "time": "12:00 – 12:45 PM"}
     ],
     "2": [
       {"period": 1, "subject": "Science",        "teacher": "Vijay Kumar",  "time": "8:00 – 8:45 AM"},
-      {"period": 2, "subject": "Mathematics",   "teacher": "Vijay Kumar",  "time": "8:45 – 9:30 AM"},
-      {"period": 3, "subject": "English",        "teacher": "Vijay Kumar",  "time": "9:30 – 10:15 AM"},
+      {"period": 2, "subject": "Mathematics",   "teacher": "Manoj Gupta",  "time": "8:45 – 9:30 AM"},
+      {"period": 3, "subject": "English",        "teacher": "Suman Das",  "time": "9:30 – 10:15 AM"},
       {"period": 4, "subject": "Break",          "teacher": "—",            "time": "10:15 – 10:30 AM"},
-      {"period": 5, "subject": "Hindi",          "teacher": "Vijay Kumar",  "time": "10:30 – 11:15 AM"},
-      {"period": 6, "subject": "Computer",       "teacher": "Vijay Kumar",  "time": "11:15 – 12:00 PM"},
-      {"period": 7, "subject": "Physical Ed.",   "teacher": "Vijay Kumar",  "time": "12:00 – 12:45 PM"}
+      {"period": 5, "subject": "Hindi",          "teacher": "Amit Singh",  "time": "10:30 – 11:15 AM"},
+      {"period": 6, "subject": "Computer",       "teacher": "Pooja Jain",  "time": "11:15 – 12:00 PM"},
+      {"period": 7, "subject": "Physical Ed.",   "teacher": "Rahul Dev",  "time": "12:00 – 12:45 PM"}
+    ],
+    "3": [
+      {"period": 1, "subject": "English",        "teacher": "Suman Das", "time": "8:00 – 8:45 AM"},
+      {"period": 2, "subject": "Mathematics",   "teacher": "Ananya Verma", "time": "8:45 – 9:30 AM"},
+      {"period": 3, "subject": "Environmental",  "teacher": "Ravi Sharma", "time": "9:30 – 10:15 AM"},
+      {"period": 4, "subject": "Break",          "teacher": "—",            "time": "10:15 – 10:30 AM"},
+      {"period": 5, "subject": "Science",        "teacher": "Kiran Rao", "time": "10:30 – 11:15 AM"},
+      {"period": 6, "subject": "Art & Craft",    "teacher": "Neha Kapoor", "time": "11:15 – 12:00 PM"}
+    ],
+    "4": [
+      {"period": 1, "subject": "Social Studies", "teacher": "Kiran Rao",  "time": "8:00 – 8:45 AM"},
+      {"period": 2, "subject": "Science",        "teacher": "Vijay Kumar",  "time": "8:45 – 9:30 AM"},
+      {"period": 3, "subject": "Mathematics",   "teacher": "Manoj Gupta",  "time": "9:30 – 10:15 AM"},
+      {"period": 4, "subject": "Break",          "teacher": "—",            "time": "10:15 – 10:30 AM"},
+      {"period": 5, "subject": "English",        "teacher": "Suman Das",  "time": "10:30 – 11:15 AM"},
+      {"period": 6, "subject": "Computer",       "teacher": "Pooja Jain",  "time": "11:15 – 12:00 PM"}
+    ],
+    "5": [
+      {"period": 1, "subject": "Physics",        "teacher": "Ravi Sharma", "time": "8:00 – 8:45 AM"},
+      {"period": 2, "subject": "Chemistry",      "teacher": "Kiran Rao", "time": "8:45 – 9:30 AM"},
+      {"period": 3, "subject": "Mathematics",   "teacher": "Ananya Verma", "time": "9:30 – 10:15 AM"},
+      {"period": 4, "subject": "Break",          "teacher": "—",            "time": "10:15 – 10:30 AM"},
+      {"period": 5, "subject": "Biology",        "teacher": "Neha Kapoor", "time": "10:30 – 11:15 AM"},
+      {"period": 6, "subject": "Computer Sc.",   "teacher": "Pooja Jain", "time": "11:15 – 12:00 PM"}
+    ],
+    "6": [
+      {"period": 1, "subject": "History",        "teacher": "Kiran Rao",  "time": "8:00 – 8:45 AM"},
+      {"period": 2, "subject": "Geography",      "teacher": "Amit Singh",  "time": "8:45 – 9:30 AM"},
+      {"period": 3, "subject": "Mathematics",   "teacher": "Manoj Gupta",  "time": "9:30 – 10:15 AM"},
+      {"period": 4, "subject": "Break",          "teacher": "—",            "time": "10:15 – 10:30 AM"},
+      {"period": 5, "subject": "English Lit.",   "teacher": "Suman Das",  "time": "10:30 – 11:15 AM"},
+      {"period": 6, "subject": "Science",   "teacher": "Vijay Kumar",  "time": "11:15 – 12:00 PM"}
     ]
   },
   "notices": [
@@ -147,14 +248,19 @@
     }
   ],
   "fees": {
-    "1": {"status": "paid",   "amount": 15000, "quarter": "Q2 2026", "paid_on": "2026-08-01",  "due_date": "2026-08-31"},
-    "5": {"status": "unpaid", "amount": 15000, "quarter": "Q2 2026", "paid_on": null,           "due_date": "2026-08-31"},
-    "6": {"status": "paid",   "amount": 12000, "quarter": "Q2 2026", "paid_on": "2026-07-28",  "due_date": "2026-08-31"}
+    "1":  {"status": "paid",   "amount": 15000, "quarter": "Q2 2026", "paid_on": "2026-08-01", "due_date": "2026-08-31"},
+    "5":  {"status": "unpaid", "amount": 15000, "quarter": "Q2 2026", "paid_on": null,         "due_date": "2026-08-31"},
+    "6":  {"status": "paid",   "amount": 12000, "quarter": "Q2 2026", "paid_on": "2026-07-28", "due_date": "2026-08-31"},
+    "10": {"status": "paid",   "amount": 14000, "quarter": "Q2 2026", "paid_on": "2026-08-05", "due_date": "2026-08-31"},
+    "12": {"status": "unpaid", "amount": 16000, "quarter": "Q2 2026", "paid_on": null,         "due_date": "2026-08-31"},
+    "14": {"status": "paid",   "amount": 16000, "quarter": "Q2 2026", "paid_on": "2026-08-03", "due_date": "2026-08-31"}
   },
   "exams": [
-    {"id": 1, "name": "Unit Test 3",     "date": "2026-08-28", "subjects": ["Mathematics", "Science"],       "class_id": 1},
-    {"id": 2, "name": "Unit Test 3",     "date": "2026-08-29", "subjects": ["Science", "English"],           "class_id": 2},
-    {"id": 3, "name": "Half Yearly",     "date": "2026-09-15", "subjects": ["All subjects"],                 "class_id": 1},
-    {"id": 4, "name": "Half Yearly",     "date": "2026-09-16", "subjects": ["All subjects"],                 "class_id": 2}
+    {"id": 1, "name": "Unit Test 3", "date": "2026-08-28", "subjects": ["Mathematics", "Science"], "class_id": 1},
+    {"id": 2, "name": "Unit Test 3", "date": "2026-08-29", "subjects": ["Science", "English"], "class_id": 2},
+    {"id": 3, "name": "Unit Test 3", "date": "2026-08-30", "subjects": ["English", "Mathematics"], "class_id": 3},
+    {"id": 4, "name": "Unit Test 3", "date": "2026-08-31", "subjects": ["Social Studies", "Science"], "class_id": 4},
+    {"id": 5, "name": "Unit Test 3", "date": "2026-09-01", "subjects": ["Physics", "Chemistry"], "class_id": 5},
+    {"id": 6, "name": "Unit Test 3", "date": "2026-09-02", "subjects": ["History", "Geography"], "class_id": 6}
   ]
 }

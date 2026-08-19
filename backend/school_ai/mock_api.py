@@ -1,4 +1,5 @@
 import json
+# reload trigger 2
 from copy import deepcopy
 from datetime import date
 from pathlib import Path
@@ -24,12 +25,97 @@ def get_user(user_id):
     return None
 
 
-def find_student_by_name(name_part):
-    """Find a student by a partial name match (case-insensitive)."""
-    for user in _load_store()["users"]:
-        if user.get("role") == "student" and name_part.lower() in user["name"].lower():
-            return user["id"]
+def find_student(identifier):
+    """Find a student by partial name, 6-digit login_id, or numeric user id."""
+    if not identifier:
+        return None
+    ident_str = str(identifier).strip().lower()
+    store = _load_store()
+    
+    # 1. Exact match on login_id (e.g. "101001", "102006") or numeric id
+    for user in store["users"]:
+        if user.get("role") == "student":
+            if user.get("login_id", "").lower() == ident_str:
+                return user["id"]
+            if str(user.get("id", "")).lower() == ident_str:
+                return user["id"]
+
+    # 2. Case-insensitive substring match on student full name
+    for user in store["users"]:
+        if user.get("role") == "student":
+            if ident_str in user.get("name", "").lower():
+                return user["id"]
     return None
+
+
+def find_student_by_name(name_part):
+    """Find a student by name or ID (backwards compatible)."""
+    return find_student(name_part)
+
+
+def get_user_by_login_id(login_id):
+    cleaned = (login_id or "").strip().upper()
+    for user in _load_store()["users"]:
+        if user.get("login_id", "").upper() == cleaned:
+            return deepcopy(user)
+    return None
+
+
+def authenticate_user(login_id, expected_role=None, password=None):
+    """
+    Authenticate and validate login ID and password according to school rules:
+    - Student: 6-digit student ID (e.g. 101001), password (default: student123)
+    - Parent: 6-digit student ID + 'P' (e.g. 101001P), password (default: parent123)
+    - Teacher: 5-digit teacher ID (e.g. 50001), password (default: teacher123)
+    - Principal: 4-digit principal ID (e.g. 1001), password (default: admin123)
+    Master demo password: 'school123'
+    """
+    import re
+    cleaned_id = (login_id or "").strip().upper()
+    cleaned_pw = (password or "").strip()
+
+    if not cleaned_id:
+        return False, None, "Login ID is required."
+
+    detected_role = None
+    if re.fullmatch(r"^\d{6}$", cleaned_id):
+        detected_role = "student"
+    elif re.fullmatch(r"^\d{6}P$", cleaned_id):
+        detected_role = "parent"
+    elif re.fullmatch(r"^\d{5}$", cleaned_id):
+        detected_role = "teacher"
+    elif re.fullmatch(r"^\d{4}$", cleaned_id):
+        detected_role = "principal"
+    else:
+        return False, None, "Invalid ID format. Student: 6 digits, Parent: 6 digits + P, Teacher: 5 digits, Principal: 4 digits."
+
+    if expected_role and expected_role.lower() != detected_role:
+        return False, None, f"ID format does not match selected role ({expected_role.capitalize()})."
+
+    user = get_user_by_login_id(cleaned_id)
+    if not user:
+        return False, None, f"No {detected_role} found with ID '{cleaned_id}'."
+
+    # Validate password
+    if not cleaned_pw:
+        return False, None, "Password is required."
+
+    user_pw = user.get("password", "")
+    if cleaned_pw != user_pw and cleaned_pw != "school123":
+        return False, None, "Incorrect password. Please try again."
+
+    # Attach child details if parent
+    if user["role"] == "parent" and user.get("child_id"):
+        child = get_user(user["child_id"])
+        if child:
+            user["child"] = {
+                "id": child["id"],
+                "name": child["name"],
+                "login_id": child.get("login_id"),
+                "class_id": child.get("class_id"),
+            }
+
+    return True, user, None
 
 
 def validate_user_role(user_id, claimed_role):
@@ -75,8 +161,14 @@ def mark_attendance(student_id, status, marked_by):
     if not teacher or teacher["role"] != "teacher":
         return {"success": False, "reason": "unauthorized"}
 
-    roster = _load_store().get("class_roster", {}).get(str(teacher["class_id"]), [])
-    if student_id not in roster:
+    teacher_classes = teacher.get("classes") or ([teacher["class_id"]] if teacher.get("class_id") else [])
+    rosters = _load_store().get("class_roster", {})
+    allowed_students = set()
+    for cid in teacher_classes:
+        for sid in rosters.get(str(cid), []):
+            allowed_students.add(sid)
+
+    if student_id not in allowed_students:
         return {"success": False, "reason": "not_in_class"}
 
     student = get_user(student_id)
@@ -98,6 +190,22 @@ def get_timetable(class_id):
     """Return the timetable for a given class."""
     timetable = _load_store().get("timetable", {})
     return deepcopy(timetable.get(str(class_id), []))
+
+
+def get_teacher_timetable(teacher_name):
+    """Return the consolidated timetable for a given teacher across all classes."""
+    timetable = _load_store().get("timetable", {})
+    teacher_schedule = []
+    
+    for class_id, schedule in timetable.items():
+        for period in schedule:
+            if period.get("teacher") == teacher_name:
+                p = deepcopy(period)
+                p["class_name"] = f"Class {class_id}"
+                teacher_schedule.append(p)
+                
+    teacher_schedule.sort(key=lambda x: x["period"])
+    return teacher_schedule
 
 
 def get_notices():

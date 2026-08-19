@@ -2,6 +2,7 @@ import re
 
 from school_ai.i18n import detect_language, translate
 from school_ai.mock_api import (
+    find_student,
     find_student_by_name,
     get_child_for_parent,
     get_exam_schedule,
@@ -10,6 +11,7 @@ from school_ai.mock_api import (
     get_school_summary,
     get_student_attendance,
     get_timetable,
+    get_teacher_timetable,
     get_user,
     mark_attendance,
     submit_escalation,
@@ -84,7 +86,9 @@ def _escalation_management_intent(message):
 
 def _mark_intent(message):
     text = message.lower()
-    return "mark" in text and ("absent" in text or "present" in text)
+    return "mark" in text and any(w in text for w in [
+        "absent", "present", "adsent", "abscent", "absnt", "attendance", "haziri", "हाजिरी", "उपस्थिति", "अनुपस्थित", "उपस्थित"
+    ])
 
 
 def _greeting_intent(message):
@@ -133,17 +137,53 @@ def _exam_intent(message):
 
 
 def _extract_student_name(message):
-    match = re.search(r"mark\s+([a-zA-Z]+)", message, re.IGNORECASE)
-    if match:
-        name_part = match.group(1)
-        student_id = find_student_by_name(name_part)
-        if student_id:
-            return student_id
-    return 1
+    text = message.strip()
+    
+    # 1. Look for 4 to 6 digit numbers (student login_id like 101001, 102006) or 1-2 digit ID
+    digit_matches = re.findall(r"\b\d{4,6}\b|\b\d{1,2}\b", text)
+    for num in digit_matches:
+        sid = find_student(num)
+        if sid:
+            return sid
+
+    # 2. Check regex patterns after mark / attendance / student
+    patterns = [
+        r"mark\s+(?:student\s+)?(?:attendance\s+for\s+)?([a-zA-Z0-9_]+)",
+        r"(?:attendance\s+for\s+)([a-zA-Z0-9_]+)",
+        r"(?:student\s+)([a-zA-Z0-9_]+)",
+    ]
+    for pat in patterns:
+        m = re.search(pat, text, re.IGNORECASE)
+        if m:
+            cand = m.group(1).strip()
+            if cand.lower() not in [
+                "attendance", "for", "present", "absent", "adsent", "abscent", 
+                "today", "student_name", "student_id", "student", "the", "ko"
+            ]:
+                sid = find_student(cand)
+                if sid:
+                    return sid
+
+    # 3. Fallback: check all individual words in the message
+    words = re.findall(r"[a-zA-Z0-9]+", text)
+    for word in words:
+        if word.lower() in [
+            "mark", "attendance", "for", "the", "absent", "present", "adsent", 
+            "abscent", "today", "student", "is", "ko", "kar", "do", "please", 
+            "student_name", "student_id", "id", "name", "as"
+        ]:
+            continue
+        sid = find_student(word)
+        if sid:
+            return sid
+    return None
 
 
 def _extract_status(message):
-    return "absent" if "absent" in message.lower() else "present"
+    text = message.lower()
+    if any(w in text for w in ["absent", "adsent", "abscent", "absnt", "anupsthit", "अनुपस्थित", "गैरहाज़िर"]):
+        return "absent"
+    return "present"
 
 
 def _format_timetable(schedule):
@@ -281,8 +321,43 @@ def process_request(payload):
         append_message(session_id, "ai", reply)
         return {"reply": apply_persona(role, language, reply), "action": "help", "language": language, "session_id": session_id, "persona": role}
 
-    # ── Attendance ─────────────────────────────────────────────────────────────
+    # ── Mark attendance permission check ───────────────────────────────────────
+    if _mark_intent(message):
+        if role != "teacher":
+            reply = "Access Denied: Only teachers are authorized to mark student attendance."
+            append_message(session_id, "ai", reply)
+            return {"reply": apply_persona(role, language, reply), "action": "denied", "language": language, "session_id": session_id, "persona": role}
+        
+        student_id = _extract_student_name(message)
+        if not student_id:
+            reply = "Please specify a valid student name or 6-digit student ID (e.g. 'Mark Arjun present today' or 'Mark 102006 absent today')."
+            append_message(session_id, "ai", reply)
+            return {"reply": apply_persona(role, language, reply), "action": "clarify", "language": language, "session_id": session_id, "persona": role}
+
+        status = _extract_status(message)
+        result = mark_attendance(student_id, status, user_id)
+        if result["success"]:
+            status_label = translate(f"status_{status}", language)
+            reply = translate("mark_success", language, name=result["student_name"], status=status_label)
+            append_message(session_id, "ai", reply)
+            return {"reply": apply_persona(role, language, reply), "action": "mark_attendance", "language": language, "session_id": session_id, "persona": role}
+        else:
+            if result.get("reason") == "not_in_class":
+                reply = "Access Denied: This student is not in your assigned class roster."
+            else:
+                reply = translate("denied", language)
+            append_message(session_id, "ai", reply)
+            return {"reply": apply_persona(role, language, reply), "action": "denied", "language": language, "session_id": session_id, "persona": role}
+
+    # ── Attendance & Analytics ─────────────────────────────────────────────────
     if _attendance_intent(message):
+        # 1. School-wide analytics check
+        is_asking_overall = any(w in message.lower() for w in ["overall", "school", "total", "summary", "analytics", "all classes"])
+        if is_asking_overall and role != "principal":
+            reply = "Access Denied: Only the Principal has authorization to view school-wide analytics."
+            append_message(session_id, "ai", reply)
+            return {"reply": apply_persona(role, language, reply), "action": "denied", "language": language, "session_id": session_id, "persona": role}
+
         if role == "principal":
             if not has_permission(role, "view_school_analytics"):
                 reply = translate("denied", language)
@@ -320,6 +395,19 @@ def process_request(payload):
                 reply = translate("denied", language)
             else:
                 child = get_child_for_parent(user_id)
+                if not child:
+                    reply = "No registered child found linked to your parent account."
+                    append_message(session_id, "ai", reply)
+                    return {"reply": apply_persona(role, language, reply), "action": "denied", "language": language, "session_id": session_id, "persona": role}
+
+                # Cross-child privacy check
+                all_student_names = ["rahul", "priya", "arjun", "rohan", "aanya", "kabir"]
+                for other_name in all_student_names:
+                    if other_name in message.lower() and other_name not in child["name"].lower():
+                        reply = f"Access Denied: You are only authorized to view records for your child ({child['name']})."
+                        append_message(session_id, "ai", reply)
+                        return {"reply": apply_persona(role, language, reply), "action": "denied", "language": language, "session_id": session_id, "persona": role}
+
                 record = get_student_attendance(child["id"])
                 set_context(session_id, "last_student_id", child["id"])
                 reply = translate(
@@ -352,6 +440,14 @@ def process_request(payload):
             if not has_permission(role, "view_own_attendance"):
                 reply = translate("denied", language)
             else:
+                # Cross-student privacy check
+                all_student_names = ["rahul", "priya", "arjun", "rohan", "aanya", "kabir"]
+                for other_name in all_student_names:
+                    if other_name in message.lower() and other_name not in user["name"].lower():
+                        reply = "Access Denied: You are only authorized to view your own attendance."
+                        append_message(session_id, "ai", reply)
+                        return {"reply": apply_persona(role, language, reply), "action": "denied", "language": language, "session_id": session_id, "persona": role}
+
                 record = get_student_attendance(user_id)
                 set_context(session_id, "last_student_id", user_id)
                 reply = translate("attendance_own", language, percentage=record["percentage"])
@@ -379,22 +475,6 @@ def process_request(payload):
         append_message(session_id, "ai", reply)
         return {"reply": reply, "action": "denied", "language": language, "session_id": session_id, "persona": role}
 
-    # ── Mark attendance (teacher) ──────────────────────────────────────────────
-    if _mark_intent(message) and role == "teacher":
-        if not has_permission(role, "mark_attendance"):
-            reply = translate("denied", language)
-        else:
-            student_id = _extract_student_name(message)
-            status = _extract_status(message)
-            result = mark_attendance(student_id, status, user_id)
-            if result["success"]:
-                status_label = translate(f"status_{status}", language)
-                reply = translate("mark_success", language, name=result["student_name"], status=status_label)
-            else:
-                reply = translate("denied", language)
-        append_message(session_id, "ai", reply)
-        return {"reply": apply_persona(role, language, reply), "action": "mark_attendance", "language": language, "session_id": session_id, "persona": role}
-
     # ── Escalation: teacher ────────────────────────────────────────────────────
     if _escalation_teacher_intent(message):
         if not has_permission(role, "escalate"):
@@ -417,19 +497,32 @@ def process_request(payload):
 
     # ── Timetable ──────────────────────────────────────────────────────────────
     if _timetable_intent(message) and has_permission(role, "view_timetable"):
-        class_id = user.get("class_id")
-        if not class_id and role == "parent":
-            child = get_child_for_parent(user_id)
-            class_id = child.get("class_id") if child else None
-        if not class_id:
-            class_id = 1
-        schedule = get_timetable(class_id)
-        class_name = f"Class {class_id}"
-        if schedule:
-            formatted = _format_timetable(schedule)
-            reply = translate("timetable", language, class_name=class_name, schedule=formatted)
+        if role == "teacher":
+            schedule = get_teacher_timetable(user["name"])
+            class_name = user["name"]
+            if schedule:
+                lines = [f"  {p['period']}. {p['time']} — {p['class_name']} ({p['subject']})" for p in schedule]
+                formatted = "\n".join(lines)
+                reply = translate("timetable", language, class_name=class_name, schedule=formatted)
+                class_id = "teacher_schedule"
+            else:
+                reply = translate("clarify", language)
+                class_id = None
         else:
-            reply = translate("clarify", language)
+            class_id = user.get("class_id")
+            if not class_id and role == "parent":
+                child = get_child_for_parent(user_id)
+                class_id = child.get("class_id") if child else None
+            if not class_id:
+                class_id = 1
+            schedule = get_timetable(class_id)
+            class_name = f"Class {class_id}"
+            if schedule:
+                formatted = _format_timetable(schedule)
+                reply = translate("timetable", language, class_name=class_name, schedule=formatted)
+            else:
+                reply = translate("clarify", language)
+
         append_message(session_id, "ai", reply)
         return {
             "reply": apply_persona(role, language, reply),

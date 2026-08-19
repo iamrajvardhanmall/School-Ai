@@ -4,6 +4,7 @@ from rest_framework.response import Response
 from school_ai.assistant import process_request
 from school_ai.i18n import SUPPORTED_LANGUAGES, TTS_LOCALE
 from school_ai.mock_api import (
+    authenticate_user,
     get_child_for_parent,
     get_escalation_requests,
     get_exam_schedule,
@@ -17,6 +18,29 @@ from school_ai.mock_api import (
     submit_escalation,
 )
 from school_ai.security import authorize_request, has_permission
+
+
+@api_view(["POST"])
+def login_view(request):
+    payload = request.data or {}
+    login_id = payload.get("login_id") or payload.get("id") or ""
+    password = payload.get("password") or ""
+    role = payload.get("role")
+    success, user, error_msg = authenticate_user(login_id, role, password)
+    if not success:
+        return Response({"success": False, "error": error_msg}, status=400)
+
+    safe_user = {
+        "id": user["id"],
+        "login_id": user.get("login_id"),
+        "name": user["name"],
+        "role": user["role"],
+        "email": user.get("email"),
+        "class_id": user.get("class_id"),
+        "child": user.get("child"),
+        "child_id": user.get("child_id"),
+    }
+    return Response({"success": True, "user": safe_user})
 
 
 @api_view(["GET"])
