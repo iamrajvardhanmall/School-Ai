@@ -7,7 +7,6 @@
   <img src="https://img.shields.io/badge/Vite-5+-646CFF?style=for-the-badge&logo=vite&logoColor=white" />
   <img src="https://img.shields.io/badge/PostgreSQL-15+-336791?style=for-the-badge&logo=postgresql&logoColor=white" />
   <img src="https://img.shields.io/badge/TailwindCSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" />
-  <img src="https://img.shields.io/badge/Web_Speech_API-Live_Audio-FF6F00?style=for-the-badge&logo=google-chrome&logoColor=white" />
 </p>
 
 **School AI** is a state-of-the-art conversational AI platform tailored for educational institutions. It empowers **Students**, **Parents**, **Teachers**, and **School Principals** with real-time voice and text interactions, timetable navigation, strict role-based attendance management, multi-lingual translation, and live PostgreSQL database synchronization.
