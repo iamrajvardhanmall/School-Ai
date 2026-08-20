@@ -1,6 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
 import Avatar from './Avatar';
-import VoiceButton from './VoiceButton';
 import AttendanceCard from './AttendanceCard';
 import AnalyticsDashboard from './AnalyticsDashboard';
 import LoginPage from './LoginPage';
@@ -644,22 +643,6 @@ export default function App() {
               </button>
             )}
 
-            {/* Voice Activation button */}
-            <button
-              id="sidebar-voice-btn"
-              type="button"
-              onClick={() => {
-                const btn = document.getElementById('voice-input-btn');
-                if (btn) btn.click();
-              }}
-              className={`w-full flex items-center justify-center gap-2 py-3 rounded-2xl font-semibold text-sm transition-all shadow-lg cursor-pointer ${
-                isListening
-                  ? 'bg-rose-500 text-white shadow-rose-500/30 animate-pulse'
-                  : 'bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 text-white shadow-sky-500/25 hover:opacity-95 active:scale-95'
-              }`}
-            >
-              <span>{isListening ? '⏹ Stop Speaking' : '🎙️ Tap to Speak (Alt+V)'}</span>
-            </button>
 
             {/* Test voice response button */}
             <button
@@ -838,7 +821,7 @@ export default function App() {
                     handleSend();
                   }
                 }}
-                placeholder={isListening ? "Listening to your voice..." : "Type or speak your question… (Enter to send)"}
+                placeholder="Type your question… (Enter to send)"
                 className="chat-input w-full resize-none rounded-2xl px-4 py-3.5 text-sm text-white placeholder-slate-400 transition-all shadow-inner"
                 style={{
                   minHeight: '50px',
@@ -849,16 +832,6 @@ export default function App() {
                 }}
               />
             </div>
-
-            {/* Voice button with live speech auto-send */}
-            <VoiceButton
-              onTranscript={(finalText) => setInput(finalText)}
-              onInterim={(interimText) => setInterimSpeech(interimText)}
-              onListening={setIsListening}
-              onAutoSend={(finalText) => handleSend(finalText)}
-              language={language}
-              autoSend={true}
-            />
 
             {/* Send button */}
             <button

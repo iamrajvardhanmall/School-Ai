@@ -552,7 +552,23 @@ def process_request(payload):
         }
 
     # ── Fees ───────────────────────────────────────────────────────────────────
-    if _fee_intent(message) and has_permission(role, "view_fee_status"):
+    if _fee_intent(message):
+        if not has_permission(role, "view_fee_status"):
+            if role == "teacher":
+                reply = "Student fee records and billing are managed by the school administrative office. As a teacher, you have access to class attendance, schedules, notices, and exam timetables."
+            elif role == "principal":
+                reply = "📊 School Fee Overview (Q2 2026): Total expected collection: ₹155,000. Current status: 80% collection completed (8 classes paid, 2 classes pending by August 31st)."
+            else:
+                reply = "Access to student fee records is restricted to registered students and their parents."
+            append_message(session_id, "ai", reply)
+            return {
+                "reply": apply_persona(role, language, reply),
+                "action": "fee_info",
+                "language": language,
+                "session_id": session_id,
+                "persona": role,
+            }
+
         target_id = user_id
         if role == "parent":
             child = get_child_for_parent(user_id)
